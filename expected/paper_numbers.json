@@ -1,0 +1,439 @@
+{
+  "_note": "Region accuracy (%) as printed in the paper, pooled over all target regions of a setting (the region outside the character left out): Table 1 (K-all) and the complete results of the appendix. Arms: matcher = X with its own inference, PeCA = X + PeCA, X = X matched directly (Eq. 1), X+Iroha = X + Iroha; with --matcher none, Aoba / Momiji matched directly and Iroha-Aoba / Iroha-Momiji.",
+  "pbc_real": {
+    "k1": {
+      "dacon_v1_1": {
+        "matcher": 82.6,
+        "PeCA": 83.23,
+        "X": 82.6,
+        "X+Iroha": 85.64
+      },
+      "dacon_v1_0": {
+        "matcher": 81.81,
+        "X": 81.81,
+        "X+Iroha": 85.35
+      },
+      "basicpbc": {
+        "matcher": 79.88,
+        "X": 79.88,
+        "X+Iroha": 81.76
+      },
+      "dinov2_vitl14": {
+        "matcher": 74.23,
+        "PeCA": 70.69,
+        "X": 74.23,
+        "X+Iroha": 82.6
+      },
+      "sam2_1_large": {
+        "matcher": 78.32,
+        "PeCA": 78.76,
+        "X": 78.32,
+        "X+Iroha": 83.67
+      },
+      "dinov3_convnext_l": {
+        "matcher": 66.78,
+        "PeCA": 53.61,
+        "X": 66.78,
+        "X+Iroha": 77.58
+      },
+      "siglip2_vit_b16": {
+        "matcher": 62.68,
+        "PeCA": 61.93,
+        "X": 62.68,
+        "X+Iroha": 78.05
+      },
+      "clip_vit_l14": {
+        "matcher": 63.65,
+        "PeCA": 62.65,
+        "X": 63.65,
+        "X+Iroha": 79.11
+      },
+      "none": {
+        "Aoba": 82.43,
+        "Iroha-Aoba": 85.02,
+        "Momiji": 83.89,
+        "Iroha-Momiji": 86.0
+      }
+    },
+    "k2": {
+      "dacon_v1_1": {
+        "matcher": 88.9,
+        "PeCA": 89.02,
+        "X": 88.9,
+        "X+Iroha": 91.41
+      },
+      "dacon_v1_0": {
+        "matcher": 88.18,
+        "X": 88.18,
+        "X+Iroha": 91.27
+      },
+      "basicpbc": {
+        "matcher": 86.44,
+        "X": 86.44,
+        "X+Iroha": 88.26
+      },
+      "dinov2_vitl14": {
+        "matcher": 79.8,
+        "PeCA": 75.83,
+        "X": 79.8,
+        "X+Iroha": 88.32
+      },
+      "sam2_1_large": {
+        "matcher": 84.49,
+        "PeCA": 84.3,
+        "X": 84.49,
+        "X+Iroha": 89.94
+      },
+      "dinov3_convnext_l": {
+        "matcher": 72.34,
+        "PeCA": 56.86,
+        "X": 72.34,
+        "X+Iroha": 84.06
+      },
+      "siglip2_vit_b16": {
+        "matcher": 69.67,
+        "PeCA": 66.33,
+        "X": 69.67,
+        "X+Iroha": 84.52
+      },
+      "clip_vit_l14": {
+        "matcher": 69.95,
+        "PeCA": 67.01,
+        "X": 69.95,
+        "X+Iroha": 85.96
+      },
+      "none": {
+        "Aoba": 89.63,
+        "Iroha-Aoba": 91.64,
+        "Momiji": 90.46,
+        "Iroha-Momiji": 92.16
+      }
+    },
+    "kall": {
+      "dacon_v1_1": {
+        "matcher": 89.21,
+        "PeCA": 88.81,
+        "X": 89.21,
+        "X+Iroha": 91.49
+      },
+      "dacon_v1_0": {
+        "matcher": 88.39,
+        "X": 88.39,
+        "X+Iroha": 91.31
+      },
+      "basicpbc": {
+        "matcher": 85.26,
+        "X": 85.26,
+        "X+Iroha": 88.06
+      },
+      "dinov2_vitl14": {
+        "matcher": 80.18,
+        "PeCA": 75.89,
+        "X": 80.18,
+        "X+Iroha": 88.46
+      },
+      "sam2_1_large": {
+        "matcher": 84.87,
+        "PeCA": 84.26,
+        "X": 84.87,
+        "X+Iroha": 90.26
+      },
+      "dinov3_convnext_l": {
+        "matcher": 72.32,
+        "PeCA": 57.86,
+        "X": 72.32,
+        "X+Iroha": 84.37
+      },
+      "siglip2_vit_b16": {
+        "matcher": 70.01,
+        "PeCA": 66.85,
+        "X": 70.01,
+        "X+Iroha": 85.11
+      },
+      "clip_vit_l14": {
+        "matcher": 70.37,
+        "PeCA": 67.58,
+        "X": 70.37,
+        "X+Iroha": 85.96
+      },
+      "none": {
+        "Aoba": 90.02,
+        "Iroha-Aoba": 92.07,
+        "Momiji": 90.91,
+        "Iroha-Momiji": 92.52
+      }
+    },
+    "adj": {
+      "dacon_v1_1": {
+        "matcher": 91.31,
+        "PeCA": 91.13,
+        "X": 91.31,
+        "X+Iroha": 92.86
+      },
+      "dacon_v1_0": {
+        "matcher": 90.85,
+        "X": 90.85,
+        "X+Iroha": 92.71
+      },
+      "basicpbc": {
+        "matcher": 89.33,
+        "X": 89.33,
+        "X+Iroha": 91.07
+      },
+      "dinov2_vitl14": {
+        "matcher": 82.69,
+        "PeCA": 77.33,
+        "X": 82.69,
+        "X+Iroha": 89.81
+      },
+      "sam2_1_large": {
+        "matcher": 87.58,
+        "PeCA": 87.14,
+        "X": 87.58,
+        "X+Iroha": 91.97
+      },
+      "dinov3_convnext_l": {
+        "matcher": 76.3,
+        "PeCA": 59.74,
+        "X": 76.3,
+        "X+Iroha": 86.45
+      },
+      "siglip2_vit_b16": {
+        "matcher": 72.87,
+        "PeCA": 69.02,
+        "X": 72.87,
+        "X+Iroha": 86.87
+      },
+      "clip_vit_l14": {
+        "matcher": 74.46,
+        "PeCA": 70.19,
+        "X": 74.46,
+        "X+Iroha": 87.29
+      },
+      "none": {
+        "Aoba": 91.76,
+        "Iroha-Aoba": 93.22,
+        "Momiji": 92.49,
+        "Iroha-Momiji": 93.71
+      }
+    }
+  },
+  "pbc_3d": {
+    "k1": {
+      "dacon_v1_1": {
+        "matcher": 82.01,
+        "PeCA": 83.12,
+        "X": 82.01,
+        "X+Iroha": 84.2
+      },
+      "dacon_v1_0": {
+        "matcher": 81.04,
+        "X": 81.04,
+        "X+Iroha": 83.62
+      },
+      "basicpbc": {
+        "matcher": 78.47,
+        "X": 78.47,
+        "X+Iroha": 80.12
+      },
+      "dinov2_vitl14": {
+        "matcher": 68.72,
+        "PeCA": 70.03,
+        "X": 68.72,
+        "X+Iroha": 77.82
+      },
+      "sam2_1_large": {
+        "matcher": 70.93,
+        "PeCA": 73.4,
+        "X": 70.93,
+        "X+Iroha": 78.94
+      },
+      "dinov3_convnext_l": {
+        "matcher": 56.02,
+        "PeCA": 56.07,
+        "X": 56.02,
+        "X+Iroha": 69.35
+      },
+      "siglip2_vit_b16": {
+        "matcher": 60.3,
+        "PeCA": 63.56,
+        "X": 60.3,
+        "X+Iroha": 72.8
+      },
+      "clip_vit_l14": {
+        "matcher": 57.3,
+        "PeCA": 61.55,
+        "X": 57.3,
+        "X+Iroha": 70.63
+      },
+      "none": {
+        "Aoba": 79.97,
+        "Iroha-Aoba": 83.75,
+        "Momiji": 83.78,
+        "Iroha-Momiji": 85.79
+      }
+    },
+    "k2": {
+      "dacon_v1_1": {
+        "matcher": 85.22,
+        "PeCA": 86.17,
+        "X": 85.22,
+        "X+Iroha": 87.81
+      },
+      "dacon_v1_0": {
+        "matcher": 84.2,
+        "X": 84.2,
+        "X+Iroha": 87.28
+      },
+      "basicpbc": {
+        "matcher": 81.65,
+        "X": 81.65,
+        "X+Iroha": 83.59
+      },
+      "dinov2_vitl14": {
+        "matcher": 71.2,
+        "PeCA": 72.1,
+        "X": 71.2,
+        "X+Iroha": 81.06
+      },
+      "sam2_1_large": {
+        "matcher": 74.15,
+        "PeCA": 76.67,
+        "X": 74.15,
+        "X+Iroha": 82.89
+      },
+      "dinov3_convnext_l": {
+        "matcher": 58.17,
+        "PeCA": 57.83,
+        "X": 58.17,
+        "X+Iroha": 72.45
+      },
+      "siglip2_vit_b16": {
+        "matcher": 62.38,
+        "PeCA": 65.05,
+        "X": 62.38,
+        "X+Iroha": 75.74
+      },
+      "clip_vit_l14": {
+        "matcher": 59.68,
+        "PeCA": 63.07,
+        "X": 59.68,
+        "X+Iroha": 73.75
+      },
+      "none": {
+        "Aoba": 84.04,
+        "Iroha-Aoba": 87.64,
+        "Momiji": 87.23,
+        "Iroha-Momiji": 89.38
+      }
+    },
+    "kall": {
+      "dacon_v1_1": {
+        "matcher": 86.14,
+        "PeCA": 86.4,
+        "X": 86.14,
+        "X+Iroha": 88.93
+      },
+      "dacon_v1_0": {
+        "matcher": 85.18,
+        "X": 85.18,
+        "X+Iroha": 88.41
+      },
+      "basicpbc": {
+        "matcher": 78.57,
+        "X": 78.57,
+        "X+Iroha": 81.25
+      },
+      "dinov2_vitl14": {
+        "matcher": 72.16,
+        "PeCA": 72.32,
+        "X": 72.16,
+        "X+Iroha": 82.11
+      },
+      "sam2_1_large": {
+        "matcher": 74.94,
+        "PeCA": 76.25,
+        "X": 74.94,
+        "X+Iroha": 84.01
+      },
+      "dinov3_convnext_l": {
+        "matcher": 58.85,
+        "PeCA": 57.95,
+        "X": 58.85,
+        "X+Iroha": 73.33
+      },
+      "siglip2_vit_b16": {
+        "matcher": 63.33,
+        "PeCA": 64.61,
+        "X": 63.33,
+        "X+Iroha": 76.69
+      },
+      "clip_vit_l14": {
+        "matcher": 60.69,
+        "PeCA": 62.33,
+        "X": 60.69,
+        "X+Iroha": 74.65
+      },
+      "none": {
+        "Aoba": 85.66,
+        "Iroha-Aoba": 89.15,
+        "Momiji": 88.46,
+        "Iroha-Momiji": 90.67
+      }
+    },
+    "adj": {
+      "dacon_v1_1": {
+        "matcher": 89.21,
+        "PeCA": 89.56,
+        "X": 89.21,
+        "X+Iroha": 90.85
+      },
+      "dacon_v1_0": {
+        "matcher": 88.48,
+        "X": 88.48,
+        "X+Iroha": 90.34
+      },
+      "basicpbc": {
+        "matcher": 87.6,
+        "X": 87.6,
+        "X+Iroha": 88.97
+      },
+      "dinov2_vitl14": {
+        "matcher": 75.82,
+        "PeCA": 75.16,
+        "X": 75.82,
+        "X+Iroha": 84.16
+      },
+      "sam2_1_large": {
+        "matcher": 82.09,
+        "PeCA": 82.17,
+        "X": 82.09,
+        "X+Iroha": 87.93
+      },
+      "dinov3_convnext_l": {
+        "matcher": 64.82,
+        "PeCA": 61.9,
+        "X": 64.82,
+        "X+Iroha": 77.9
+      },
+      "siglip2_vit_b16": {
+        "matcher": 66.71,
+        "PeCA": 68.13,
+        "X": 66.71,
+        "X+Iroha": 79.33
+      },
+      "clip_vit_l14": {
+        "matcher": 64.57,
+        "PeCA": 66.61,
+        "X": 64.57,
+        "X+Iroha": 78.2
+      },
+      "none": {
+        "Aoba": 88.64,
+        "Iroha-Aoba": 90.88,
+        "Momiji": 90.65,
+        "Iroha-Momiji": 91.99
+      }
+    }
+  }
+}

@@ -1,0 +1,4 @@
+{
+ "pbc_real": {"root": "/path/to/PaintBucket_Real", "clip_length": null},
+ "pbc_3d": {"root": "/path/to/PaintBucket_Char_v2/test", "clip_length": 20}
+}
