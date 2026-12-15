@@ -1,4 +1,6 @@
-# Iroha: Iterative Refinement Guided by Line-Typed Context for Anime Paint-Bucket Colorization
+# Iroha: Iterative Refinement of Hand-drawn Anime Paint-Bucket Colorization with Line-Typed Context
+
+**Paper:** [arXiv:2612.19348](https://arxiv.org/abs/2612.19348)
 
 Code and weights for the paper. The package reproduces the PaintBucket
 rows of Table 1 and the PaintBucket settings of the appendix (Fig. S2, Tables S5, S6 and S9): Iroha on the eight existing matchers,
