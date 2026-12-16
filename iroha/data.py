@@ -50,8 +50,14 @@ class Frame:
 def list_clips(root: str | Path, clip_length: int | None = None) -> list[Clip]:
     """Clips of a dataset.  PBC-Real: one clip per folder (clip_length None).
     PBC-3D: every folder holds consecutive clips of 20 frames (clip_length 20)."""
-    clips = []
-    for scene in sorted(p for p in Path(root).iterdir() if (p / "line").is_dir()):
+    clips, root = [], Path(root)
+    if (root / "line").is_dir():
+        raise SystemExit(f"dataset root {root} is itself one scene folder (it holds line/): set the root of this "
+                         f"dataset in datasets.json to its parent folder")
+    for scene in sorted(p for p in root.iterdir() if (p / "line").is_dir()):
+        if not any((scene / "seg").glob("*.json")):
+            raise SystemExit(f"{scene} has no seg/*.json (the colors of the regions): {root} is not a test split in the "
+                             f"PaintBucket format (the training split of PBC-3D keeps them in json_color/)")
         frames = sorted(int(p.stem) for p in (scene / "line").glob("*.png"))
         if clip_length is None:
             clips.append(Clip(scene.name, scene.name, tuple(frames)))

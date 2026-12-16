@@ -7,6 +7,7 @@ set -euo pipefail
 cd "$(dirname "$0")/.."
 DATASET=${1:?dataset (a name in datasets.json)}; PROTOCOL=${2:?protocol: k1 | k2 | kall | adj}; MATCHER=${3:?matcher}
 WORK=${IROHA_WORK:-work}
+case "$PROTOCOL" in k1|k2|kall|adj) ;; *) echo "unknown protocol '$PROTOCOL': choose k1, k2, kall or adj" >&2; exit 2 ;; esac
 
 case "$MATCHER" in
 none)

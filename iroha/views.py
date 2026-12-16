@@ -13,6 +13,7 @@ and `local`; Momiji fuses `global`, `local` and `ft`.
 from __future__ import annotations
 
 import math
+from pathlib import Path
 import re
 
 import cv2
@@ -29,6 +30,10 @@ CROP_SIZE, CROP_EXPANSION, CROP_MINIMUM, FILL_GRAY = 448, 2.0, 48, 64
 
 def load_dinov3(repo: str, weights: str, device) -> nn.Module:
     """DINOv3 ViT-L/16 from a local clone of facebookresearch/dinov3 and its checkpoint."""
+    if not (Path(repo) / "hubconf.py").is_file():
+        raise SystemExit(f"DINOv3's code is not at {repo}: run  bash third_party/setup.sh")
+    if not Path(weights).is_file():
+        raise SystemExit(f"missing {weights}: place the DINOv3 ViT-L/16 checkpoint there under this file name (README, Checkpoints)")
     model = torch.hub.load(str(repo), "dinov3_vitl16", source="local", weights=str(weights), verbose=False)
     model.eval().requires_grad_(False)
     return model.to(device)

@@ -35,7 +35,9 @@ def dataset(name: str) -> tuple[Path, int | None]:
     root = Path(entries[name]["root"]).expanduser()
     if not root.is_dir():
         raise SystemExit(f"dataset root does not exist: {root}")
-    return root, entries[name].get("clip_length")
+    if "clip_length" not in entries[name]:
+        raise SystemExit(f"dataset {name!r} in {path} has no \"clip_length\": 20 for PBC-3D, null for one clip per folder")
+    return root, entries[name]["clip_length"]
 
 
 def frame_file(kind: str, *parts: str, scene: str, frame: int) -> Path:
