@@ -1,4 +1,4 @@
-# Iroha: Iterative Refinement of Hand-drawn Anime Paint-Bucket Colorization with Line-Typed Context
+# Iroha: Iterative Refinement Guided by Line-Typed Context for Anime Paint-Bucket Colorization
 
 **Paper:** [arXiv:2612.19348](https://arxiv.org/abs/2612.19348)
 
