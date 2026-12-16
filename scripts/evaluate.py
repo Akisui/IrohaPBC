@@ -53,7 +53,10 @@ def main() -> None:
     root, clip_length = config.dataset(args.dataset)
     base = config.WORK / "predictions" / args.dataset / args.protocol / args.matcher
     order = ["matcher", "PeCA", "X", "X+Iroha", "Aoba", "Momiji", "Iroha-Aoba", "Iroha-Momiji"]
-    present = sorted((p.name for p in base.iterdir() if p.is_dir()), key=lambda a: (order.index(a) if a in order else len(order), a))
+    present = sorted((p.name for p in base.iterdir() if p.is_dir()), key=lambda a: (order.index(a) if a in order else len(order), a)) if base.is_dir() else []
+    if not present:
+        raise SystemExit(f"no predictions under {base}: run scripts/run_iroha.py (or scripts/reproduce.sh) for this "
+                         f"dataset, protocol and matcher first, with the same IROHA_WORK")
     arms = args.arms or present
     expected_file = config.REPO / "expected" / "paper_numbers.json"
     expected = json.loads(expected_file.read_text()) if expected_file.is_file() else {}

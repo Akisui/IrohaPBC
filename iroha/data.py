@@ -59,6 +59,10 @@ def list_clips(root: str | Path, clip_length: int | None = None) -> list[Clip]:
             for start in range(0, len(frames), clip_length):
                 clips.append(Clip(scene.name, f"{scene.name}/clip_{start // clip_length:03d}",
                                   tuple(frames[start:start + clip_length])))
+    if not clips:
+        raise SystemExit(f"no clip found under {root}: the dataset root must be the folder that directly contains the "
+                         f"scene folders, each with line/, seg/ and gt/ (for PBC-3D the character folders, e.g. "
+                         f"<root>/Bocchi/line/0000.png). Check the root of this dataset in datasets.json.")
     return clips
 
 

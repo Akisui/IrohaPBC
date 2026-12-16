@@ -60,6 +60,13 @@ cp datasets.example.json datasets.json   # then set the dataset roots
 | `pbc_3d` | PBC-3D (PaintBucket-Character), test split: 10 characters, 150 clips, 3,000 frames | download link in the [BasicPBC](https://github.com/ykdai/BasicPBC#data-download) repository |
 | `pbc_real` | PBC-Real: 20 hand-drawn clips, 200 frames | access is granted by the BasicPBC authors on request (non-commercial) |
 
+`root` is the folder that directly contains the scene folders: for PBC-3D the ten character folders
+(`<root>/Bocchi/line/0000.png` must exist), for PBC-Real the twenty clip folders
+(`<root>/closeeye/line/0000.png` must exist). Depending on how the download was unpacked, the
+character folders of the PBC-3D test split sit under `PaintBucket_Char_v2/test/` or directly under
+`PaintBucket_Char_v2/`; point `root` at whichever folder holds them. The scripts stop with a message
+when they find no clip under `root`.
+
 `clip_length` is `20` for PBC-3D (a character folder holds 15 clips of 20 frames) and `null` for
 PBC-Real (one clip per folder). Any other data in the same format can be added as a new entry.
 
