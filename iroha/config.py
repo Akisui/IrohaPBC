@@ -6,6 +6,7 @@
                                                                 assignment instead of features (BasicPBC)
     <work>/predictions/<dataset>/<protocol>/<matcher>/<arm>/<scene>/<frame>.npz
     <work>/scores/<dataset>/<protocol>/<matcher>/<arm>.json
+    <work>/images/<dataset>/<protocol>/<matcher>/<arm>/<scene>/<frame>.png   the colored frames (scripts/render.py)
 
 Every per-frame file holds `native_ids` (the region ids of seg/*.png, ascending, without the
 region outside the character) and one row per id: `features` or `rgba`.  An assignment file holds

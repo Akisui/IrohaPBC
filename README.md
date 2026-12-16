@@ -31,6 +31,7 @@ scripts/
   extract_views.py         DINOv3 views of every region (GPU)
   run_iroha.py             Iroha on a matcher, or our region matchers (CPU)
   evaluate.py              scores, next to the numbers of the paper
+  render.py                the colored frames as images
 baselines/peca/            six matchers and PeCA, run with PeCA's own code
 baselines/dacon/           DACoN v1.0, run with DACoN's own code
 baselines/basicpbc/        BasicPBC, run with BasicPBC's own code
@@ -149,6 +150,7 @@ X+Iroha            91.49   91.49  +0.00                   91.91      94.70      
 | DINOv3 views (once per dataset) | `python scripts/extract_views.py --dataset D` | GPU |
 | Iroha, all arms | `python scripts/run_iroha.py --dataset D --protocol P --matcher M` (or `--matcher none`) | CPU |
 | scores | `python scripts/evaluate.py --dataset D --protocol P --matcher M` | CPU |
+| colored frames as images | `python scripts/render.py --dataset D --protocol P --matcher M` | CPU |
 
 PeCA is the slowest step and needs the most memory. To leave it out, run the steps of the table by
 hand without `--method peca`: the last two steps need only the features exported by the matcher step.
@@ -156,6 +158,17 @@ hand without `--method peca`: the last two steps need only the features exported
 Features and views are computed once per
 dataset and reused by every protocol. Everything is written under `work/` (set `IROHA_WORK` to move
 it), and every step can be resumed.
+
+**Images.** A prediction (`work/predictions/<dataset>/<protocol>/<matcher>/<arm>/<scene>/<frame:04d>.npz`)
+holds one color per region: `native_ids`, the region ids of `seg/<frame>.png`, and `rgba`, the color
+of each. `scripts/render.py` fills the regions with these colors and writes one image per target frame,
+in the format of the dataset's `gt/` images:
+
+```bash
+python scripts/render.py --dataset pbc_real --protocol kall --matcher none                       # every arm
+python scripts/render.py --dataset pbc_real --protocol kall --matcher none --arms Iroha-Momiji   # one arm
+# work/images/pbc_real/kall/none/Iroha-Momiji/<scene>/<frame:04d>.png
+```
 
 **Arms.** The names used by the scripts and in `expected/paper_numbers.json`:
 
