@@ -69,10 +69,15 @@ attention kernel for bfloat16, and one attention layer of the whole-frame view a
 
 `root` is the folder that directly contains the scene folders: for PBC-3D the ten character folders
 (`<root>/Bocchi/line/0000.png` must exist), for PBC-Real the twenty clip folders
-(`<root>/closeeye/line/0000.png` must exist). Depending on how the download was unpacked, the
-character folders of the PBC-3D test split sit under `PaintBucket_Char_v2/test/` or directly under
-`PaintBucket_Char_v2/`; point `root` at whichever folder holds them. The scripts stop with a message
-when they find no clip under `root`.
+(`<root>/closeeye/line/0000.png` must exist). The ten test characters of PBC-3D are one level below
+`test/`: `dataset/test/PaintBucket_Char_v2` in BasicPBC's layout,
+`dataset/PaintBucket_Char_v2/test/PaintBucket_Char_v2` in DACoN's. The scripts stop with a message
+when they find no clip under `root`. To check both roots before any GPU step:
+
+```bash
+python -c "from iroha import config, data; print({n: len(data.list_clips(*config.dataset(n))) for n in ('pbc_3d', 'pbc_real')})"
+# {'pbc_3d': 150, 'pbc_real': 20}
+```
 
 `clip_length` is `20` for PBC-3D (a character folder holds 15 clips of 20 frames) and `null` for
 PBC-Real (one clip per folder). Any other data in the same format can be added as a new entry.
@@ -81,12 +86,12 @@ PBC-Real (one clip per folder). Any other data in the same format can be added a
 
 | file | what | source |
 |---|---|---|
-| `dinov3_vitl16_pretrain_lvd1689m-8aa4cbdd.pth` | DINOv3 ViT-L/16 | [facebookresearch/dinov3](https://github.com/facebookresearch/dinov3) (DINOv3 License) |
+| `dinov3_vitl16_pretrain_lvd1689m-8aa4cbdd.pth` | DINOv3 ViT-L/16 (keep this file name) | [facebookresearch/dinov3](https://github.com/facebookresearch/dinov3) (DINOv3 License) |
 | `dacon_v1_1.pth`, `dacon_v1_0.pth` | DACoN v1.1 and v1.0 | [kzmngt/DACoN](https://github.com/kzmngt/DACoN#test) |
 | `momiji_lora.pt` | LoRA weights and region pooling of Momiji | this package |
 
 DINOv2 and the other matchers (SAM 2.1, ConvNeXt, SigLIP 2, CLIP) are downloaded by their libraries
-on first use. BasicPBC's checkpoints go to `third_party/BasicPBC/ckpt/`, as its README describes.
+on first use. BasicPBC's checkpoint goes to `third_party/BasicPBC/ckpt/basicpbc.pth`, as its README describes.
 BasicPBC imports `torch_scatter`; where that package has no build for the installed torch,
 `baselines/basicpbc/scatter_fallback.py` takes its place.
 
@@ -105,6 +110,18 @@ An existing matcher, alone, with PeCA and with Iroha:
 ```bash
 bash scripts/reproduce.sh pbc_real kall dacon_v1_1
 ```
+
+For PBC-3D, replace the first argument:
+
+```bash
+bash scripts/reproduce.sh pbc_3d kall none
+bash scripts/reproduce.sh pbc_3d kall dacon_v1_1
+```
+
+Under K-all the PBC-3D table has `frames 2250` and `regions 151505` in every row. The values of the
+paper are Aoba 85.66, Momiji 88.46, Iroha-Aoba 89.15 and Iroha-Momiji 90.67, and for DACoN v1.1
+matcher 86.14, PeCA 86.40 and X+Iroha 88.93. `evaluate.py` reads every target frame before it prints
+the rows, which takes a few minutes on PBC-3D.
 
 Each command prints, for every arm, the region accuracy next to the value of the paper, followed by
 the five metrics of the PaintBucket benchmark (mean over the target frames, as in the appendix).
@@ -237,7 +254,7 @@ training split of PaintBucket-Character (the training set of DACoN), with the ch
 selected on two held-out characters. To train it again:
 
 ```bash
-python finetune/make_subset.py --source /path/to/PaintBucket_Char_v2/train --out data/pbc_char_ft
+python finetune/make_subset.py --source /path/to/PaintBucket_Char_v2/train/PaintBucket_Char_v2 --out data/pbc_char_ft
 python finetune/train.py --train pbc_char_ft_train --val pbc_char_ft_val --out runs/momiji
 python scripts/extract_views.py --dataset pbc_real --views ft --ft-checkpoint runs/momiji/best.pt
 ```

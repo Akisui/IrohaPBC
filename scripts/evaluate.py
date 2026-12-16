@@ -72,6 +72,7 @@ def main() -> None:
         if missing:
             print(f"{arm:<16} incomplete: {missing} of {len(targets)} target frames have no prediction yet")
             arms.remove(arm)
+    print(f"scoring {len(targets)} target frames ...", file=sys.stderr, flush=True)
     scored = score(root, clip_length, args.dataset, args.protocol, args.matcher, arms)
     for arm in arms:
         rows = scored[arm]

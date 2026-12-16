@@ -38,6 +38,9 @@ def main() -> None:
     parser.add_argument("--out", required=True)
     args = parser.parse_args()
     source, out = Path(args.source), Path(args.out)
+    missing = [c for c in TRAIN + VAL if not (source / c / "line").is_dir()]
+    if missing:
+        raise SystemExit(f"{source} has no {missing[0]}/line: --source must be the folder that directly holds the twelve training characters")
     selection = {}
     for split, characters in (("train", TRAIN), ("val", VAL)):
         for character in characters:
