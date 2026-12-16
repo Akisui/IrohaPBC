@@ -48,10 +48,17 @@ their own sources under their own licenses (below).
 
 ```bash
 conda create -n iroha python=3.12 -y && conda activate iroha
-pip install -r requirements.txt          # torch 2.11 / CUDA 12.8; see the file
+pip install torch==2.11.0 torchvision==0.26.0 --index-url https://download.pytorch.org/whl/cu128
+pip install -r requirements.txt          # the CUDA 12.8 build of torch 2.11, as in the paper; see the file
 bash third_party/setup.sh                # PeCA, DACoN, BasicPBC, DINOv3 and SAM 2 at pinned commits
 cp datasets.example.json datasets.json   # then set the dataset roots
 ```
+
+**Hardware.** One GPU. The DINOv3 views are computed in bfloat16 and need a GPU with CUDA compute
+capability 8.0 or higher (RTX 30 series or newer). On older GPUs PyTorch has no memory-efficient
+attention kernel for bfloat16, and one attention layer of the whole-frame view asks for more than
+12 GiB. Peak GPU memory on PBC-Real as reported by `nvidia-smi` on our server: 5.0 GB for the views,
+5.7 GB for DACoN v1.1. Iroha itself runs on the CPU with less than 1 GB of memory.
 
 **Datasets.** All follow the PaintBucket format (`<scene>/{line,seg,gt}/0000.png`, `seg/0000.json`).
 
@@ -126,6 +133,9 @@ X+Iroha            91.49   91.49  +0.00                   91.91      94.70      
 | Iroha, all arms | `python scripts/run_iroha.py --dataset D --protocol P --matcher M` (or `--matcher none`) | CPU |
 | scores | `python scripts/evaluate.py --dataset D --protocol P --matcher M` | CPU |
 
+PeCA is the slowest step and needs the most memory. To leave it out, run the steps of the table by
+hand without `--method peca`: the last two steps need only the features exported by the matcher step.
+
 Features and views are computed once per
 dataset and reused by every protocol. Everything is written under `work/` (set `IROHA_WORK` to move
 it), and every step can be resumed.
@@ -174,6 +184,9 @@ matchers, and PBC-3D for DACoN v1.1, DACoN v1.0, SAM 2.1 and our region matchers
 protocols, plus BasicPBC on PBC-3D under K-1. Of these, 117 equal the values printed in the paper,
 and 5 differ by 0.01 points. The DINOv3 views are computed in bfloat16. On other hardware or library
 versions, expect differences of a few hundredths of a point.
+A fresh clone in a fresh environment on our server gave Aoba 90.02, Momiji 90.86, Iroha-Aoba 92.05
+and Iroha-Momiji 92.53 on PBC-Real under K-all with the default PyPI build of torch 2.11.0 (CUDA 13.0);
+the CUDA 12.8 build is the one of the paper.
 
 ## 3. How the comparison is kept equal
 
